@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#4f46e5">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>할일 달력</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app" id="app" data-view="calendar">
+    <header class="header">
+      <h1>할일 달력</h1>
+      <p class="subtitle">날짜를 선택하고 할일을 관리하세요</p>
+    </header>
+
+    <main class="main">
+      <section class="calendar-section">
+        <div class="calendar-header">
+          <button type="button" class="nav-btn" id="prevMonth" aria-label="이전 달">‹</button>
+          <div class="calendar-title">
+            <button type="button" class="date-picker-btn" id="yearBtn" aria-label="연도 선택"></button>
+            <button type="button" class="date-picker-btn" id="monthBtn" aria-label="월 선택"></button>
+          </div>
+          <button type="button" class="nav-btn" id="nextMonth" aria-label="다음 달">›</button>
+        </div>
+
+        <div class="weekdays">
+          <span>일</span>
+          <span>월</span>
+          <span>화</span>
+          <span>수</span>
+          <span>목</span>
+          <span>금</span>
+          <span>토</span>
+        </div>
+
+        <div class="calendar-grid" id="calendarGrid"></div>
+
+        <div class="calendar-actions">
+          <button type="button" class="today-btn" id="goToday">오늘로 이동</button>
+          <button type="button" class="monthly-open-btn" id="openMonthlyBtn">월별 할일</button>
+        </div>
+      </section>
+
+      <section class="todo-section" id="todoSection">
+        <div class="todo-header">
+          <h2 id="selectedDateLabel">날짜를 선택하세요</h2>
+          <span class="todo-count" id="todoCount"></span>
+        </div>
+
+        <form class="todo-form" id="todoForm">
+          <input
+            type="text"
+            id="todoInput"
+            placeholder="새 할일을 입력하세요"
+            maxlength="100"
+            autocomplete="off"
+            disabled
+          >
+          <button type="submit" id="addBtn" disabled>추가</button>
+        </form>
+
+        <ul class="todo-list" id="todoList"></ul>
+
+        <p class="empty-message" id="emptyMessage">달력에서 날짜를 클릭하면 할일을 추가할 수 있습니다.</p>
+      </section>
+    </main>
+
+    <!-- 월별 할일 (데스크톱: 모달 / 모바일: 탭) -->
+    <div class="modal-overlay" id="monthlyModal" hidden>
+      <div class="modal monthly-modal" role="dialog" aria-labelledby="monthlyTitle">
+        <div class="monthly-header">
+          <h2 id="monthlyTitle"></h2>
+          <div class="monthly-header-actions">
+            <span class="monthly-count" id="monthlyCount"></span>
+            <button type="button" class="picker-close desktop-only" id="closeMonthly" aria-label="닫기">×</button>
+          </div>
+        </div>
+        <div class="monthly-list" id="monthlyList"></div>
+        <p class="empty-message" id="monthlyEmpty">이 달에 등록된 할일이 없습니다.</p>
+      </div>
+    </div>
+
+    <nav class="view-tabs" id="viewTabs" aria-label="화면 전환">
+      <button type="button" class="view-tab active" data-view="calendar" aria-current="page">달력</button>
+      <button type="button" class="view-tab" data-view="monthly">월별</button>
+    </nav>
+  </div>
+
+  <!-- 연/월 선택 피커 -->
+  <div class="modal-overlay" id="pickerModal" hidden>
+    <div class="modal picker-modal" role="dialog" aria-labelledby="pickerTitle">
+      <div class="picker-header">
+        <h3 id="pickerTitle"></h3>
+        <button type="button" class="picker-close" id="closePicker" aria-label="닫기">×</button>
+      </div>
+      <div class="picker-nav" id="yearPickerNav" hidden>
+        <button type="button" class="nav-btn" id="prevYearRange" aria-label="이전 연도">‹</button>
+        <span id="yearRangeLabel"></span>
+        <button type="button" class="nav-btn" id="nextYearRange" aria-label="다음 연도">›</button>
+      </div>
+      <div class="picker-grid" id="pickerGrid"></div>
+    </div>
+  </div>
+
+  <!-- 수정 모달 -->
+  <div class="modal-overlay" id="editModal" hidden>
+    <div class="modal" role="dialog" aria-labelledby="modalTitle">
+      <h3 id="modalTitle">할일 수정</h3>
+      <form id="editForm">
+        <input type="text" id="editInput" maxlength="100" autocomplete="off">
+        <div class="modal-actions">
+          <button type="button" class="btn-cancel" id="cancelEdit">취소</button>
+          <button type="submit" class="btn-save">저장</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="holidays.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
